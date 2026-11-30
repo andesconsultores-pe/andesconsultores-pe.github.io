@@ -435,7 +435,7 @@ base.position.set(0,-1.2,0);
 var W=0,H=0,vis=true,mx=0,my=0,tx=0,ty=0;
 function layout(){var r=hero.getBoundingClientRect(),w=r.width,h=r.height;if(Math.abs(w-W)>1||Math.abs(h-H)>1){W=w;H=h;rend.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 var a=w/h,vh=2*cam.position.z*Math.tan(15*Math.PI/180),vw=vh*a;var sz,px,py;
-if(a>1.15){sz=Math.min(1.05,vh*.27);px=vw*.25;py=.1}else{sz=Math.min(.95,vw*.3);px=0;py=vh*.2}
+if(a>1.15){sz=Math.min(.95,vh*.25);px=vw*.285;py=.05}else{sz=Math.min(.95,vw*.3);px=0;py=vh*.2}
 root.scale.setScalar(sz);root.position.x=px;root.position.y=py;base.position.x=px;base.position.y=py-1.2*sz;base.scale.setScalar(sz)}
 new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(hero);addEventListener("resize",layout);layout();
 hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
